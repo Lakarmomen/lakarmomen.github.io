@@ -72,8 +72,29 @@
   <div class="hero-shade"></div>
   <div class="hero-content">
     <p class="eyebrow reveal-up" data-i18n="hero.eyebrow">Wedding &amp; Convocation Photography · Kuala Ketil, Kedah</p>
-    <h1 class="hero-title" aria-label="Lakarmomen">
-      <span class="word">Lakar</span><span class="word italic">momen</span>
+    <h1 class="hero-title">
+      <span class="sr">Lakarmomen</span>
+      <svg class="brush-title" viewBox="0 0 1000 300" aria-hidden="true">
+        <defs>
+          <!-- streaky bristle texture for the paint edge -->
+          <filter id="bristle" x="-10%" y="-30%" width="120%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.35" numOctaves="3" seed="7" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="rough" x="-5%" y="-100%" width="110%" height="300%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.03 0.6" numOctaves="2" seed="3" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <mask id="paint" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="300">
+            <path class="stroke" pathLength="1" filter="url(#bristle)"
+              d="M-60 108 C 250 88, 650 122, 1060 96 M -60 198 C 300 186, 700 214, 1060 190"/>
+          </mask>
+        </defs>
+        <g mask="url(#paint)">
+          <text x="500" y="205" text-anchor="middle" class="t"><tspan class="t1">Lakar</tspan><tspan class="t2">momen</tspan></text>
+        </g>
+        <path class="swash" pathLength="1" filter="url(#rough)" d="M 250 262 C 420 240, 640 250, 770 236"/>
+      </svg>
     </h1>
     <p class="hero-sub reveal-up" data-i18n="hero.sub">Setiap senyuman, setiap air mata, setiap genggaman tangan, kami lakarkan untuk anda simpan selamanya.</p>
     <div class="hero-cta reveal-up">
