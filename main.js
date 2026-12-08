@@ -24,7 +24,7 @@
     "f.3h": "3 hours coverage", "f.6h": "6 hours coverage", "f.7h": "7 hours coverage",
     "f.outdoor": "Free outdoor session", "f.pendrive": "Free pendrive", "f.gdrive": "Edited photos via Google Drive",
     "f.family": "Free family session", "f.edited": "Fully edited", "f.soft": "Full softcopy in Google Drive",
-    "f.15h": "1½ hour session", "f.2h": "2 hour session", "f.47": "4 to 7 persons",
+    "f.15h": "1½ hour session", "f.2h": "2 hour session", "f.47": "4 to 7 persons", "f.2p": "2 persons",
     "ct.kicker": "Contact", "ct.title": "Let's capture your moment.",
     "ct.p": "Ask about available dates, packages or anything else. We reply on WhatsApp.",
     "ct.area": "Available across Kedah & Penang",
