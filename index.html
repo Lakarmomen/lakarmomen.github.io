@@ -37,7 +37,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/full/wedding-23.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -48,13 +48,14 @@
 <header class="nav" id="nav">
   <a href="#top" class="brand">Lakar<em>momen</em></a>
   <nav class="links" id="links">
-    <a href="#gallery" data-i18n="nav.gallery">Galeri</a>
-    <a href="#about" data-i18n="nav.about">Tentang</a>
+    <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
     <a href="#pakej" data-i18n="nav.pakej">Pakej</a>
-    <a href="#contact" data-i18n="nav.contact">Hubungi</a>
+    <a href="#kenapa" data-i18n="nav.why">Kenapa Kami</a>
+    <a href="#tempah" data-i18n="nav.contact">Tempah</a>
   </nav>
   <div class="nav-right">
     <button class="lang glass-btn" id="lang" aria-label="Tukar bahasa / Change language"><span class="on">BM</span><span>EN</span></button>
+    <a class="btn glass sm wa nav-wa" data-pkg="" data-i18n="nav.wa">WhatsApp</a>
     <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
   </div>
 </header>
@@ -71,247 +72,238 @@
   </div>
   <div class="hero-shade"></div>
   <div class="hero-content">
-    <p class="eyebrow reveal-up" data-i18n="hero.eyebrow">Wedding &amp; Convocation Photography · Kuala Ketil, Kedah</p>
-    <h1 class="hero-title">
-      <span class="sr">Lakarmomen</span>
-      <svg class="brush-title" viewBox="0 0 1000 300" aria-hidden="true">
-        <defs>
-          <!-- streaky bristle texture for the paint edge -->
-          <filter id="bristle" x="-10%" y="-30%" width="120%" height="160%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.35" numOctaves="3" seed="7" result="n"/>
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G"/>
-          </filter>
-          <filter id="rough" x="-5%" y="-100%" width="110%" height="300%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.03 0.6" numOctaves="2" seed="3" result="n"/>
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
-          </filter>
-          <mask id="paint" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="300">
-            <path class="stroke" pathLength="1" filter="url(#bristle)"
-              d="M-60 108 C 250 88, 650 122, 1060 96 M -60 198 C 300 186, 700 214, 1060 190"/>
-          </mask>
-        </defs>
-        <g mask="url(#paint)">
-          <text x="500" y="205" text-anchor="middle" class="t"><tspan class="t1">Lakar</tspan><tspan class="t2">momen</tspan></text>
-        </g>
-        <path class="swash" pathLength="1" filter="url(#rough)" d="M 250 262 C 420 240, 640 250, 770 236"/>
-      </svg>
-    </h1>
-    <p class="hero-sub reveal-up" data-i18n="hero.sub">Setiap senyuman, setiap air mata, setiap genggaman tangan, kami lakarkan untuk anda simpan selamanya.</p>
+    <svg class="brush-title" viewBox="0 0 1000 300" role="img" aria-label="Lakarmomen">
+      <defs>
+        <filter id="bristle" x="-10%" y="-30%" width="120%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.35" numOctaves="3" seed="7" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="rough" x="-5%" y="-100%" width="110%" height="300%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03 0.6" numOctaves="2" seed="3" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <mask id="paint" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="300">
+          <path class="stroke" pathLength="1" filter="url(#bristle)"
+            d="M-60 108 C 250 88, 650 122, 1060 96 M -60 198 C 300 186, 700 214, 1060 190"/>
+        </mask>
+      </defs>
+      <g mask="url(#paint)">
+        <text x="500" y="205" text-anchor="middle" class="t"><tspan class="t1">Lakar</tspan><tspan class="t2">momen</tspan></text>
+      </g>
+      <path class="swash" pathLength="1" filter="url(#rough)" d="M 250 262 C 420 240, 640 250, 770 236"/>
+    </svg>
+    <p class="eyebrow reveal-up" data-i18n="hero.eyebrow">Lakarmomen by Simora · Kuala Ketil</p>
+    <h1 class="hero-h1 reveal-up" data-i18n="hero.h1">Jurugambar Perkahwinan di Kedah</h1>
+    <p class="hero-sub reveal-up" data-i18n="hero.sub">Gambar perkahwinan dan konvokesyen yang santai, semula jadi dan penuh perasaan, di sekitar Kedah dan Pulau Pinang.</p>
     <div class="hero-cta reveal-up">
-      <a href="#gallery" class="btn glass" data-i18n="hero.cta1">Lihat Galeri</a>
-      <a href="#pakej" class="btn solid" data-i18n="hero.cta2">Lihat Pakej</a>
+      <a href="#portfolio" class="btn solid" data-i18n="hero.cta1">Lihat Portfolio</a>
+      <a class="btn glass wa" data-pkg="" data-i18n="hero.cta2">WhatsApp Kami</a>
     </div>
   </div>
-  <div class="dots" id="dots"></div>
-  <a href="#gallery" class="scroll-cue" aria-label="Scroll"><span></span></a>
+  <a href="#portfolio" class="scroll-cue" aria-label="Scroll"><span></span></a>
 </section>
 
-<!-- GALLERY -->
-<section class="section" id="gallery">
-  <div class="head reveal">
-    <p class="kicker" data-i18n="gal.kicker">Portfolio</p>
-    <h2 data-i18n="gal.title">Momen yang kami lakar</h2>
+<!-- PORTFOLIO -->
+<section class="block" id="portfolio">
+  <div class="wrap head-left reveal">
+    <p class="kicker" data-i18n="pf.kicker">Portfolio</p>
+    <h2 data-i18n="pf.title">Setiap Momen Ada Ceritanya.</h2>
+    <p class="lead" data-i18n="pf.lead">Dari lafaz akad yang mendebarkan hingga gelak tawa bersama keluarga, kami rakam setiap perasaan dengan jujur supaya cerita hari anda kekal untuk selamanya.</p>
   </div>
-  <div class="filters glass reveal" role="tablist">
-    <button class="active" data-filter="all" data-i18n="gal.all">Semua</button>
-    <button data-filter="wedding" data-i18n="gal.wedding">Perkahwinan</button>
-    <button data-filter="convo" data-i18n="gal.convo">Konvokesyen</button>
-    <span class="pill" id="pill"></span>
-  </div>
-  <div class="grid" id="grid">
-<!--GALLERY:START-->
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-01.jpg"><img src="img/thumb/wedding-01.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="1381" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-02.jpg"><img src="img/thumb/wedding-02.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="2000" height="1413"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-01.jpg"><img src="img/thumb/convo-01.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="2000" height="1490"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-03.jpg"><img src="img/thumb/wedding-03.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="1513" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-04.jpg"><img src="img/thumb/wedding-04.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="1251" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-02.jpg"><img src="img/thumb/convo-02.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="2000" height="1310"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-05.jpg"><img src="img/thumb/wedding-05.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-06.jpg"><img src="img/thumb/wedding-06.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-03.jpg"><img src="img/thumb/convo-03.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1308" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-07.jpg"><img src="img/thumb/wedding-07.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="2000" height="1560"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-08.jpg"><img src="img/thumb/wedding-08.jpg" alt="Sesi outdoor pengantin oleh Lakarmomen, wedding photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-04.jpg"><img src="img/thumb/convo-04.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1308" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-09.jpg"><img src="img/thumb/wedding-09.jpg" alt="Sesi outdoor pengantin oleh Lakarmomen, wedding photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-10.jpg"><img src="img/thumb/wedding-10.jpg" alt="Sesi outdoor pengantin oleh Lakarmomen, wedding photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-05.jpg"><img src="img/thumb/convo-05.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-11.jpg"><img src="img/thumb/wedding-11.jpg" alt="Sesi outdoor pengantin oleh Lakarmomen, wedding photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-12.jpg"><img src="img/thumb/wedding-12.jpg" alt="Sesi outdoor pengantin oleh Lakarmomen, wedding photographer Kedah" loading="lazy" decoding="async" width="2000" height="1333"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-06.jpg"><img src="img/thumb/convo-06.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1487" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-13.jpg"><img src="img/thumb/wedding-13.jpg" alt="Sesi outdoor pengantin oleh Lakarmomen, wedding photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-14.jpg"><img src="img/thumb/wedding-14.jpg" alt="Sesi outdoor pengantin oleh Lakarmomen, wedding photographer Kedah" loading="lazy" decoding="async" width="2000" height="1455"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-07.jpg"><img src="img/thumb/convo-07.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1474" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-15.jpg"><img src="img/thumb/wedding-15.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="2000" height="1333"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-16.jpg"><img src="img/thumb/wedding-16.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="2000" height="1333"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-08.jpg"><img src="img/thumb/convo-08.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1321" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-17.jpg"><img src="img/thumb/wedding-17.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="1491" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-18.jpg"><img src="img/thumb/wedding-18.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="2000" height="1333"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-09.jpg"><img src="img/thumb/convo-09.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="2000" height="1464"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-19.jpg"><img src="img/thumb/wedding-19.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="2000" height="1262"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-20.jpg"><img src="img/thumb/wedding-20.jpg" alt="Gambar majlis sanding oleh Lakarmomen, jurugambar perkahwinan Kuala Ketil" loading="lazy" decoding="async" width="2000" height="1333"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-10.jpg"><img src="img/thumb/convo-10.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1493" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-21.jpg"><img src="img/thumb/wedding-21.jpg" alt="Gambar akad nikah oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async" width="2000" height="1254"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-22.jpg"><img src="img/thumb/wedding-22.jpg" alt="Gambar akad nikah oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async" width="2000" height="1342"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-11.jpg"><img src="img/thumb/convo-11.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1466" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-23.jpg"><img src="img/thumb/wedding-23.jpg" alt="Gambar akad nikah oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async" width="2000" height="1333"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-24.jpg"><img src="img/thumb/wedding-24.jpg" alt="Gambar akad nikah oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-12.jpg"><img src="img/thumb/convo-12.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1653" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-25.jpg"><img src="img/thumb/wedding-25.jpg" alt="Gambar akad nikah oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async" width="1429" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-26.jpg"><img src="img/thumb/wedding-26.jpg" alt="Gambar akad nikah oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async" width="1125" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-13.jpg"><img src="img/thumb/convo-13.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1406" height="2000"></figure>
-    <figure class="item" data-cat="wedding" data-full="img/full/wedding-27.jpg"><img src="img/thumb/wedding-27.jpg" alt="Gambar akad nikah oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async" width="1404" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-14.jpg"><img src="img/thumb/convo-14.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1403" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-15.jpg"><img src="img/thumb/convo-15.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="2000" height="1449"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-16.jpg"><img src="img/thumb/convo-16.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1449" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-17.jpg"><img src="img/thumb/convo-17.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1389" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-18.jpg"><img src="img/thumb/convo-18.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="2000" height="1449"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-19.jpg"><img src="img/thumb/convo-19.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-20.jpg"><img src="img/thumb/convo-20.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1255" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-21.jpg"><img src="img/thumb/convo-21.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="2000" height="1288"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-22.jpg"><img src="img/thumb/convo-22.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-23.jpg"><img src="img/thumb/convo-23.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-24.jpg"><img src="img/thumb/convo-24.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-25.jpg"><img src="img/thumb/convo-25.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-26.jpg"><img src="img/thumb/convo-26.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-27.jpg"><img src="img/thumb/convo-27.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1333" height="2000"></figure>
-    <figure class="item" data-cat="convo" data-full="img/full/convo-28.jpg"><img src="img/thumb/convo-28.jpg" alt="Gambar konvokesyen oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async" width="1330" height="2000"></figure>
-<!--GALLERY:END-->
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="section about" id="about">
-  <div class="about-img reveal">
-    <img src="img/thumb/wedding-26.jpg" alt="Potret hitam putih pasangan pengantin oleh Lakarmomen" loading="lazy">
-    <div class="glass float-card">
-      <strong>Kuala Ketil</strong>
-      <span data-i18n="about.based">Kedah, Malaysia</span>
-    </div>
-  </div>
-  <div class="about-text reveal">
-    <p class="kicker" data-i18n="about.kicker">Tentang Kami</p>
-    <h2 data-i18n="about.title">Bukan sekadar gambar, tetapi cerita anda.</h2>
-    <p data-i18n="about.p1">Lakarmomen by Simora ialah jurugambar yang berpangkalan di Kuala Ketil, Kedah. Kami fokus kepada majlis perkahwinan: akad nikah, sanding dan tandang, serta sesi konvokesyen.</p>
-    <p data-i18n="about.p2">Gaya kami santai dan semula jadi. Kami rakam momen sebenar, bukan hanya pose, supaya bila anda tengok semula, anda dapat rasa semula hari itu.</p>
-    <div class="stats">
-      <div class="glass stat"><b>∞</b><span data-i18n="about.s1">Gambar tanpa had</span></div>
-      <div class="glass stat"><b>100%</b><span data-i18n="about.s2">Diedit sepenuhnya</span></div>
-      <div class="glass stat"><b>☁︎</b><span data-i18n="about.s3">Softcopy Google Drive</span></div>
-    </div>
+  <div class="albums" id="albums">
+<!--ALBUMS:START-->
+    <figure class="album" data-name="Am &amp; Dina" data-photos="wedding-06.jpg,wedding-01.jpg,wedding-02.jpg,wedding-03.jpg,wedding-04.jpg,wedding-05.jpg,wedding-07.jpg"><img src="img/thumb/wedding-06.jpg" alt="Gambar perkahwinan Am &amp; Dina oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async"><span class="gloss"></span><figcaption class="cap glass"><span><small data-cat-label="wedding"></small><b>Am &amp; Dina</b></span><i data-count="7"></i></figcaption></figure>
+    <figure class="album" data-name="Arsyad &amp; Maryam" data-photos="wedding-08.jpg,wedding-09.jpg,wedding-10.jpg,wedding-11.jpg,wedding-12.jpg,wedding-13.jpg"><img src="img/thumb/wedding-08.jpg" alt="Gambar perkahwinan Arsyad &amp; Maryam oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async"><span class="gloss"></span><figcaption class="cap glass"><span><small data-cat-label="wedding"></small><b>Arsyad &amp; Maryam</b></span><i data-count="6"></i></figcaption></figure>
+    <figure class="album" data-name="Fatin" data-photos="wedding-17.jpg,wedding-15.jpg,wedding-16.jpg,wedding-18.jpg,wedding-19.jpg,wedding-20.jpg"><img src="img/thumb/wedding-17.jpg" alt="Gambar perkahwinan Fatin oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async"><span class="gloss"></span><figcaption class="cap glass"><span><small data-cat-label="wedding"></small><b>Fatin</b></span><i data-count="6"></i></figcaption></figure>
+    <figure class="album" data-name="Rabiatul &amp; Fauzi" data-photos="wedding-24.jpg,wedding-21.jpg,wedding-22.jpg,wedding-23.jpg,wedding-25.jpg,wedding-26.jpg,wedding-27.jpg"><img src="img/thumb/wedding-24.jpg" alt="Gambar perkahwinan Rabiatul &amp; Fauzi oleh Lakarmomen, jurugambar perkahwinan Kedah" loading="lazy" decoding="async"><span class="gloss"></span><figcaption class="cap glass"><span><small data-cat-label="wedding"></small><b>Rabiatul &amp; Fauzi</b></span><i data-count="7"></i></figcaption></figure>
+    <figure class="album" data-name="Aqilah" data-photos="convo-03.jpg,convo-01.jpg,convo-02.jpg,convo-04.jpg,convo-05.jpg,convo-06.jpg,convo-07.jpg"><img src="img/thumb/convo-03.jpg" alt="Gambar konvokesyen Aqilah oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async"><span class="gloss"></span><figcaption class="cap glass"><span><small data-cat-label="convo"></small><b>Aqilah</b></span><i data-count="7"></i></figcaption></figure>
+    <figure class="album" data-name="Kak Wa" data-photos="convo-11.jpg,convo-08.jpg,convo-09.jpg,convo-10.jpg,convo-12.jpg,convo-13.jpg,convo-14.jpg"><img src="img/thumb/convo-11.jpg" alt="Gambar konvokesyen Kak Wa oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async"><span class="gloss"></span><figcaption class="cap glass"><span><small data-cat-label="convo"></small><b>Kak Wa</b></span><i data-count="7"></i></figcaption></figure>
+    <figure class="album" data-name="Mastura" data-photos="convo-20.jpg,convo-15.jpg,convo-16.jpg,convo-17.jpg,convo-18.jpg,convo-19.jpg,convo-21.jpg"><img src="img/thumb/convo-20.jpg" alt="Gambar konvokesyen Mastura oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async"><span class="gloss"></span><figcaption class="cap glass"><span><small data-cat-label="convo"></small><b>Mastura</b></span><i data-count="7"></i></figcaption></figure>
+    <figure class="album" data-name="Rabiatul" data-photos="convo-23.jpg,convo-22.jpg,convo-24.jpg,convo-25.jpg,convo-26.jpg,convo-27.jpg,convo-28.jpg"><img src="img/thumb/convo-23.jpg" alt="Gambar konvokesyen Rabiatul oleh Lakarmomen, convocation photographer Kedah" loading="lazy" decoding="async"><span class="gloss"></span><figcaption class="cap glass"><span><small data-cat-label="convo"></small><b>Rabiatul</b></span><i data-count="7"></i></figcaption></figure>
+<!--ALBUMS:END-->
   </div>
 </section>
 
 <!-- PAKEJ -->
-<section class="section" id="pakej">
-  <div class="head reveal">
-    <p class="kicker" data-i18n="pk.kicker">Pakej &amp; Harga</p>
-    <h2 data-i18n="pk.title">Pilih pakej anda</h2>
-  </div>
+<section class="block" id="pakej">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div class="head-left">
+        <p class="kicker" data-i18n="pk.kicker">Pakej</p>
+        <h2 data-i18n="pk.title">Pakej &amp; Harga</h2>
+        <p class="lead" data-i18n="pk.lead">Semua pakej termasuk gambar tanpa had, diedit sepenuhnya dan dihantar melalui Google Drive.</p>
+      </div>
+      <div class="tabs glass" role="tablist">
+        <button class="active" data-tab="wedding" data-i18n="pk.wedding">Perkahwinan</button>
+        <button data-tab="convo" data-i18n="pk.convo">Konvokesyen</button>
+        <span class="pill" id="tabpill"></span>
+      </div>
+    </div>
 
-  <h3 class="group reveal" data-i18n="pk.wedding">Perkahwinan</h3>
-  <div class="cards">
-    <article class="glass card reveal">
-      <h4 data-i18n="pk.akad">Akad Nikah</h4>
-      <p class="price"><small>RM</small>350</p>
-      <ul>
-        <li data-i18n="f.single">Seorang jurugambar</li>
-        <li data-i18n="f.unlimited">Gambar tanpa had</li>
-        <li data-i18n="f.3h">Liputan 3 jam</li>
-        <li data-i18n="f.outdoor">Sesi outdoor percuma</li>
-        <li data-i18n="f.pendrive">Pendrive percuma</li>
-        <li data-i18n="f.gdrive">Gambar diedit melalui Google Drive</li>
-      </ul>
-      <a class="btn glass wa" data-pkg="Akad Nikah (RM350)" data-i18n="pk.book">Tempah</a>
-    </article>
-    <article class="glass card featured reveal">
-      <span class="badge" data-i18n="pk.best">Paling Berbaloi</span>
-      <h4 data-i18n="pk.combo">Akad Nikah &amp; Sanding</h4>
-      <p class="price"><small>RM</small>900</p>
-      <ul>
-        <li data-i18n="f.single">Seorang jurugambar</li>
-        <li data-i18n="f.unlimited">Gambar tanpa had</li>
-        <li data-i18n="f.7h">Liputan 7 jam</li>
-        <li data-i18n="f.outdoor">Sesi outdoor percuma</li>
-        <li data-i18n="f.pendrive">Pendrive percuma</li>
-        <li data-i18n="f.gdrive">Gambar diedit melalui Google Drive</li>
-      </ul>
-      <a class="btn solid wa" data-pkg="Akad Nikah & Sanding (RM900)" data-i18n="pk.book">Tempah</a>
-    </article>
-    <article class="glass card reveal">
-      <h4 data-i18n="pk.sanding">Sanding / Tandang</h4>
-      <p class="price"><small>RM</small>550</p>
-      <ul>
-        <li data-i18n="f.single">Seorang jurugambar</li>
-        <li data-i18n="f.unlimited">Gambar tanpa had</li>
-        <li data-i18n="f.6h">Liputan 6 jam</li>
-        <li data-i18n="f.outdoor">Sesi outdoor percuma</li>
-        <li data-i18n="f.pendrive">Pendrive percuma</li>
-        <li data-i18n="f.gdrive">Gambar diedit melalui Google Drive</li>
-      </ul>
-      <a class="btn glass wa" data-pkg="Sanding / Tandang (RM550)" data-i18n="pk.book">Tempah</a>
-    </article>
-  </div>
+    <div class="pk-panel glass reveal active" data-panel="wedding">
+      <article class="pk">
+        <p class="pk-cat">Akad Nikah</p>
+        <h3 data-i18n="pk.akad">Akad Nikah</h3>
+        <p class="pk-desc" data-i18n="pk.akad.d">Untuk majlis akad nikah yang ringkas, intim dan penuh makna.</p>
+        <ul>
+          <li data-i18n="f.3h">Liputan 3 jam</li>
+          <li data-i18n="f.single">Seorang jurugambar</li>
+          <li data-i18n="f.unlimited">Gambar tanpa had</li>
+          <li data-i18n="f.outdoor">Sesi outdoor percuma</li>
+          <li data-i18n="f.pendrive">Pendrive percuma</li>
+          <li data-i18n="f.gdrive">Gambar diedit melalui Google Drive</li>
+        </ul>
+        <div class="pk-foot"><p class="price"><small>RM</small> 350</p><a class="pk-wa wa" data-pkg="Akad Nikah (RM350)">WhatsApp</a></div>
+      </article>
+      <article class="pk">
+        <p class="pk-cat">Sanding / Tandang</p>
+        <h3 data-i18n="pk.sanding">Sanding / Tandang</h3>
+        <p class="pk-desc" data-i18n="pk.sanding.d">Merakam kemeriahan majlis bersama keluarga, sahabat dan tetamu.</p>
+        <ul>
+          <li data-i18n="f.6h">Liputan 6 jam</li>
+          <li data-i18n="f.single">Seorang jurugambar</li>
+          <li data-i18n="f.unlimited">Gambar tanpa had</li>
+          <li data-i18n="f.outdoor">Sesi outdoor percuma</li>
+          <li data-i18n="f.pendrive">Pendrive percuma</li>
+          <li data-i18n="f.gdrive">Gambar diedit melalui Google Drive</li>
+        </ul>
+        <div class="pk-foot"><p class="price"><small>RM</small> 550</p><a class="pk-wa wa" data-pkg="Sanding / Tandang (RM550)">WhatsApp</a></div>
+      </article>
+      <article class="pk featured">
+        <span class="badge" data-i18n="pk.best">Paling Berbaloi</span>
+        <p class="pk-cat">Akad Nikah + Sanding</p>
+        <h3 data-i18n="pk.combo">Akad &amp; Sanding</h3>
+        <p class="pk-desc" data-i18n="pk.combo.d">Liputan penuh dari lafaz akad hingga ke majlis persandingan.</p>
+        <ul>
+          <li data-i18n="f.7h">Liputan 7 jam</li>
+          <li data-i18n="f.single">Seorang jurugambar</li>
+          <li data-i18n="f.unlimited">Gambar tanpa had</li>
+          <li data-i18n="f.outdoor">Sesi outdoor percuma</li>
+          <li data-i18n="f.pendrive">Pendrive percuma</li>
+          <li data-i18n="f.gdrive">Gambar diedit melalui Google Drive</li>
+        </ul>
+        <div class="pk-foot"><p class="price"><small>RM</small> 900</p><a class="pk-wa wa" data-pkg="Akad Nikah & Sanding (RM900)">WhatsApp</a></div>
+      </article>
+    </div>
 
-  <h3 class="group reveal" data-i18n="pk.convo">Konvokesyen</h3>
-  <div class="cards">
-    <article class="glass card reveal">
-      <h4>Solo</h4>
-      <p class="price"><small>RM</small>150</p>
-      <ul>
-        <li data-i18n="f.unlimited">Gambar tanpa had</li>
-        <li data-i18n="f.family">Sesi keluarga percuma</li>
-        <li data-i18n="f.edited">Diedit sepenuhnya</li>
-        <li data-i18n="f.soft">Softcopy penuh dalam Google Drive</li>
-        <li data-i18n="f.15h">Sesi 1½ jam</li>
-      </ul>
-      <a class="btn glass wa" data-pkg="Konvokesyen Solo (RM150)" data-i18n="pk.book">Tempah</a>
-    </article>
-    <article class="glass card reveal">
-      <h4>Couple</h4>
-      <p class="price"><small>RM</small>200</p>
-      <ul>
-        <li data-i18n="f.unlimited">Gambar tanpa had</li>
-        <li data-i18n="f.2p">2 orang</li>
-        <li data-i18n="f.edited">Diedit sepenuhnya</li>
-        <li data-i18n="f.soft">Softcopy penuh dalam Google Drive</li>
-        <li data-i18n="f.15h">Sesi 1½ jam</li>
-      </ul>
-      <a class="btn glass wa" data-pkg="Konvokesyen Couple (RM200)" data-i18n="pk.book">Tempah</a>
-    </article>
-    <article class="glass card reveal">
-      <h4>Grouping</h4>
-      <p class="price"><small>RM</small>350</p>
-      <ul>
-        <li data-i18n="f.unlimited">Gambar tanpa had</li>
-        <li data-i18n="f.47">4 hingga 7 orang</li>
-        <li data-i18n="f.edited">Diedit sepenuhnya</li>
-        <li data-i18n="f.soft">Softcopy penuh dalam Google Drive</li>
-        <li data-i18n="f.2h">Sesi 2 jam</li>
-      </ul>
-      <a class="btn glass wa" data-pkg="Konvokesyen Grouping (RM350)" data-i18n="pk.book">Tempah</a>
-    </article>
+    <div class="pk-panel glass" data-panel="convo">
+      <article class="pk">
+        <p class="pk-cat" data-i18n="pk.convo">Konvokesyen</p>
+        <h3>Solo</h3>
+        <p class="pk-desc" data-i18n="pk.solo.d">Sesi graduasi untuk anda, siap dengan sesi keluarga.</p>
+        <ul>
+          <li data-i18n="f.15h">Sesi 1½ jam</li>
+          <li data-i18n="f.unlimited">Gambar tanpa had</li>
+          <li data-i18n="f.family">Sesi keluarga percuma</li>
+          <li data-i18n="f.edited">Diedit sepenuhnya</li>
+          <li data-i18n="f.soft">Softcopy penuh dalam Google Drive</li>
+        </ul>
+        <div class="pk-foot"><p class="price"><small>RM</small> 150</p><a class="pk-wa wa" data-pkg="Konvokesyen Solo (RM150)">WhatsApp</a></div>
+      </article>
+      <article class="pk">
+        <p class="pk-cat" data-i18n="pk.convo">Konvokesyen</p>
+        <h3>Couple</h3>
+        <p class="pk-desc" data-i18n="pk.couple.d">Raikan hari graduasi bersama sahabat baik atau pasangan.</p>
+        <ul>
+          <li data-i18n="f.15h">Sesi 1½ jam</li>
+          <li data-i18n="f.2p">2 orang</li>
+          <li data-i18n="f.unlimited">Gambar tanpa had</li>
+          <li data-i18n="f.edited">Diedit sepenuhnya</li>
+          <li data-i18n="f.soft">Softcopy penuh dalam Google Drive</li>
+        </ul>
+        <div class="pk-foot"><p class="price"><small>RM</small> 200</p><a class="pk-wa wa" data-pkg="Konvokesyen Couple (RM200)">WhatsApp</a></div>
+      </article>
+      <article class="pk">
+        <p class="pk-cat" data-i18n="pk.convo">Konvokesyen</p>
+        <h3>Grouping</h3>
+        <p class="pk-desc" data-i18n="pk.group.d">Untuk geng sekelas yang nak simpan kenangan bersama.</p>
+        <ul>
+          <li data-i18n="f.2h">Sesi 2 jam</li>
+          <li data-i18n="f.47">4 hingga 7 orang</li>
+          <li data-i18n="f.unlimited">Gambar tanpa had</li>
+          <li data-i18n="f.edited">Diedit sepenuhnya</li>
+          <li data-i18n="f.soft">Softcopy penuh dalam Google Drive</li>
+        </ul>
+        <div class="pk-foot"><p class="price"><small>RM</small> 350</p><a class="pk-wa wa" data-pkg="Konvokesyen Grouping (RM350)">WhatsApp</a></div>
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="section" id="contact">
-  <div class="glass contact reveal">
-    <p class="kicker" data-i18n="ct.kicker">Hubungi</p>
-    <h2 data-i18n="ct.title">Jom lakar momen anda.</h2>
-    <p data-i18n="ct.p">Tanya tarikh kosong, pakej atau apa-apa soalan. Kami balas melalui WhatsApp.</p>
-    <a class="btn solid big wa" data-pkg="">
+<!-- KENAPA -->
+<section class="why" id="kenapa">
+  <div class="why-bg" id="whybg">
+    <img src="img/full/wedding-12.jpg" alt="" class="active" loading="lazy">
+    <img src="img/full/wedding-22.jpg" alt="" loading="lazy">
+    <img src="img/full/convo-15.jpg" alt="" loading="lazy">
+  </div>
+  <div class="why-shade"></div>
+  <div class="wrap why-inner">
+    <div class="head-left reveal">
+      <p class="kicker" data-i18n="why.kicker">Kenapa Lakarmomen</p>
+      <h2 data-i18n="why.title">Santai Depan Kamera.<br>Kenangan Kekal Selamanya.</h2>
+    </div>
+    <div class="why-cards">
+      <div class="glass why-card reveal">
+        <svg viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <h3 data-i18n="why.1t">Gambar Tanpa Had</h3>
+        <p data-i18n="why.1p">Tiada had bilangan gambar. Setiap momen penting dirakam, bukan dicatu.</p>
+      </div>
+      <div class="glass why-card reveal">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <h3 data-i18n="why.2t">Momen Yang Asli</h3>
+        <p data-i18n="why.2p">Gaya santai dan semula jadi. Senyuman dan air mata sebenar, bukan sekadar pose.</p>
+      </div>
+      <div class="glass why-card reveal">
+        <svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg>
+        <h3 data-i18n="why.3t">Sesi Outdoor Percuma</h3>
+        <p data-i18n="why.3p">Setiap pakej perkahwinan termasuk sesi potret outdoor untuk pengantin.</p>
+      </div>
+      <div class="glass why-card reveal">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16M4 12h16"/></svg>
+        <h3 data-i18n="why.4t">Diedit Sepenuhnya</h3>
+        <p data-i18n="why.4p">Semua gambar diedit dengan tona yang lembut dan elegan, dihantar terus ke Google Drive.</p>
+      </div>
+    </div>
+  </div>
+  <div class="why-ctrl">
+    <div class="bars" id="whybars"></div>
+    <button class="glass-btn pause" id="whypause" data-i18n="why.pause">Jeda</button>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="tempah">
+  <img src="img/full/wedding-26.jpg" alt="Potret hitam putih pasangan pengantin oleh Lakarmomen" loading="lazy">
+  <div class="cta-shade"></div>
+  <div class="cta-inner reveal">
+    <p class="kicker" data-i18n="ct.kicker">Kini Menerima Tempahan</p>
+    <h2 data-i18n="ct.title">Jom Lakar Cerita Anda Bersama.</h2>
+    <p data-i18n="ct.p">Hari anda layak dikenang dengan gambar yang indah, jujur dan penuh perasaan.</p>
+    <a class="btn solid wa" data-pkg="">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
-      <span>WhatsApp 017-543 6873</span>
+      <span data-i18n="ct.btn">Tempah Tarikh Anda</span>
     </a>
-    <p class="loc">📍 Kuala Ketil, Kedah · <span data-i18n="ct.area">Sedia bergerak ke seluruh Kedah &amp; Pulau Pinang</span></p>
+    <p class="loc">017-543 6873 · Kuala Ketil, Kedah</p>
   </div>
 </section>
 
 </main>
 
 <footer class="foot">
-  <span>© <span id="yr">2026</span> Lakarmomen by Simora</span>
-  <span data-i18n="ft.made">Jurugambar Perkahwinan &amp; Konvokesyen · Kuala Ketil, Kedah</span>
+  <div class="wrap foot-top">
+    <div>
+      <a href="#top" class="brand">Lakar<em>momen</em></a>
+      <p class="foot-tag" data-i18n="ft.tag">Jurugambar Perkahwinan &amp; Konvokesyen<br>Kuala Ketil, Kedah</p>
+    </div>
+    <nav class="foot-links">
+      <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="#pakej" data-i18n="nav.pakej">Pakej</a>
+      <a href="#kenapa" data-i18n="nav.why">Kenapa Kami</a>
+      <a class="wa" data-pkg="">WhatsApp</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bot">© <span id="yr">2026</span> Lakarmomen by Simora</div>
 </footer>
 
 <a class="wa-float wa" data-pkg="" aria-label="WhatsApp">
@@ -320,6 +312,7 @@
 
 <div class="lightbox" id="lb" aria-hidden="true">
   <img id="lb-img" alt="">
+  <div class="lb-title glass" id="lb-title"></div>
   <button class="glass-btn lb-close" id="lb-close" aria-label="Tutup">✕</button>
   <button class="glass-btn lb-prev" id="lb-prev" aria-label="Sebelum">‹</button>
   <button class="glass-btn lb-next" id="lb-next" aria-label="Seterusnya">›</button>

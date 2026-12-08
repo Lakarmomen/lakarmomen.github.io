@@ -5,40 +5,53 @@
 
   /* ---------- i18n ---------- */
   const EN = {
-    "nav.gallery": "Gallery", "nav.about": "About", "nav.pakej": "Packages", "nav.contact": "Contact",
-    "hero.eyebrow": "Wedding & Convocation Photography · Kuala Ketil, Kedah",
-    "hero.sub": "Every smile, every tear, every hand held, sketched for you to keep forever.",
-    "hero.cta1": "View Gallery", "hero.cta2": "See Packages",
-    "gal.kicker": "Portfolio", "gal.title": "Moments we've captured",
-    "gal.all": "All", "gal.wedding": "Wedding", "gal.convo": "Convocation",
-    "about.based": "Kedah, Malaysia", "about.kicker": "About",
-    "about.title": "Not just photos, but your story.",
-    "about.p1": "Lakarmomen by Simora is a photographer based in Kuala Ketil, Kedah. We focus on weddings (akad nikah, sanding and tandang) as well as convocation sessions.",
-    "about.p2": "Our style is relaxed and natural. We capture real moments, not just poses, so every time you look back, you feel that day all over again.",
-    "about.s1": "Unlimited photos", "about.s2": "Fully edited", "about.s3": "Google Drive softcopy",
-    "pk.kicker": "Packages & Pricing", "pk.title": "Choose your package",
+    "nav.portfolio": "Portfolio", "nav.pakej": "Packages", "nav.why": "Why Us", "nav.contact": "Book", "nav.wa": "WhatsApp",
+    "hero.eyebrow": "Lakarmomen by Simora · Kuala Ketil",
+    "hero.h1": "Wedding Photographer in Kedah",
+    "hero.sub": "Relaxed, natural and heartfelt wedding and convocation photography across Kedah and Penang.",
+    "hero.cta1": "View Portfolio", "hero.cta2": "WhatsApp Us",
+    "pf.kicker": "Portfolio", "pf.title": "Every Moment Has a Story.",
+    "pf.lead": "From the nervous first vow to laughter with family, we capture every feeling honestly so the story of your day lives on forever.",
+    "pk.kicker": "Packages", "pk.title": "Packages & Pricing",
+    "pk.lead": "Every package includes unlimited photos, fully edited and delivered via Google Drive.",
     "pk.wedding": "Wedding", "pk.convo": "Convocation",
-    "pk.akad": "Akad Nikah", "pk.sanding": "Sanding / Tandang", "pk.combo": "Akad Nikah & Sanding",
-    "pk.best": "Best Value", "pk.book": "Book Now",
+    "pk.akad": "Akad Nikah", "pk.sanding": "Sanding / Tandang", "pk.combo": "Akad & Sanding", "pk.best": "Best Value",
+    "pk.akad.d": "For a simple, intimate and meaningful solemnisation ceremony.",
+    "pk.sanding.d": "Capturing the joy of the reception with family, friends and guests.",
+    "pk.combo.d": "Full coverage from the vows all the way to the bersanding ceremony.",
+    "pk.solo.d": "A graduation session just for you, with a family session included.",
+    "pk.couple.d": "Celebrate graduation day with your best friend or partner.",
+    "pk.group.d": "For the classmates who want to keep the memories together.",
     "f.single": "Single photographer", "f.unlimited": "Unlimited images",
     "f.3h": "3 hours coverage", "f.6h": "6 hours coverage", "f.7h": "7 hours coverage",
     "f.outdoor": "Free outdoor session", "f.pendrive": "Free pendrive", "f.gdrive": "Edited photos via Google Drive",
     "f.family": "Free family session", "f.edited": "Fully edited", "f.soft": "Full softcopy in Google Drive",
     "f.15h": "1½ hour session", "f.2h": "2 hour session", "f.47": "4 to 7 persons", "f.2p": "2 persons",
-    "ct.kicker": "Contact", "ct.title": "Let's capture your moment.",
-    "ct.p": "Ask about available dates, packages or anything else. We reply on WhatsApp.",
-    "ct.area": "Available across Kedah & Penang",
-    "ft.made": "Wedding & Convocation Photographer · Kuala Ketil, Kedah"
+    "why.kicker": "Why Lakarmomen", "why.title": "Relaxed in Front of the Camera.<br>Memories That Last Forever.",
+    "why.1t": "Unlimited Photos", "why.1p": "No limit on the number of photos. Every important moment is captured, never rationed.",
+    "why.2t": "Genuine Moments", "why.2p": "A relaxed, natural style. Real smiles and real tears, not just poses.",
+    "why.3t": "Free Outdoor Session", "why.3p": "Every wedding package includes an outdoor portrait session for the couple.",
+    "why.4t": "Fully Edited", "why.4p": "Every photo is edited in soft, elegant tones and delivered straight to Google Drive.",
+    "why.pause": "Pause", "why.play": "Play",
+    "ct.kicker": "Now Booking", "ct.title": "Let's Sketch Your Story Together.",
+    "ct.p": "Your day deserves photographs that are beautiful, honest and full of feeling.",
+    "ct.btn": "Book Your Date",
+    "ft.tag": "Wedding & Convocation Photographer<br>Kuala Ketil, Kedah",
+    "cat.wedding": "Wedding", "cat.convo": "Convocation", "photos": "photos"
   };
+  const BM_EXTRA = { "why.play": "Main", "cat.wedding": "Perkahwinan", "cat.convo": "Konvokesyen", "photos": "gambar" };
   const nodes = $$("[data-i18n]");
-  const BM = {};
+  const BM = { ...BM_EXTRA };
   nodes.forEach(n => (BM[n.dataset.i18n] = n.innerHTML));
   let lang = localStorage.getItem("lm-lang") || "ms";
+  const t = k => (lang === "en" ? EN : BM)[k];
 
   function setLang(l) {
     lang = l;
-    const dict = l === "en" ? EN : BM;
-    nodes.forEach(n => { const v = dict[n.dataset.i18n]; if (v) n.innerHTML = v; });
+    nodes.forEach(n => { const v = t(n.dataset.i18n); if (v) n.innerHTML = v; });
+    $$("[data-cat-label]").forEach(n => (n.textContent = t("cat." + n.dataset.catLabel)));
+    $$("[data-count]").forEach(n => (n.textContent = `${n.dataset.count} ${t("photos")}`));
+    if (whyPaused) $("#whypause").textContent = t("why.play");
     document.documentElement.lang = l;
     const [bm, en] = $$("#lang span");
     bm.classList.toggle("on", l === "ms"); en.classList.toggle("on", l === "en");
@@ -47,8 +60,9 @@
   }
   $("#lang").addEventListener("click", () => setLang(lang === "ms" ? "en" : "ms"));
 
-  /* ---------- WhatsApp links ---------- */
+  /* ---------- WhatsApp ---------- */
   $$(".wa").forEach(a => {
+    a.setAttribute("href", `https://wa.me/${WA}`);
     a.addEventListener("click", e => {
       e.preventDefault();
       const pkg = a.dataset.pkg;
@@ -57,7 +71,6 @@
         : (pkg ? `Salam Lakarmomen, saya berminat dengan pakej ${pkg}. Tarikh saya masih kosong?` : "Salam Lakarmomen, saya nak tanya pasal pakej photography.");
       window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
-    a.setAttribute("href", `https://wa.me/${WA}`);
   });
 
   /* ---------- nav ---------- */
@@ -67,29 +80,48 @@
   $("#burger").addEventListener("click", () => nav.classList.toggle("open"));
   $$("#links a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
 
-  /* ---------- hero slideshow ---------- */
-  const slides = $$("#slides img"), dots = $("#dots");
-  let cur = 0, timer;
-  slides.forEach((_, i) => {
+  /* ---------- slideshows ---------- */
+  function slideshow(imgs, onChange, ms) {
+    let cur = 0, timer, paused = false;
+    const go = i => {
+      imgs[cur].classList.remove("active");
+      cur = (i + imgs.length) % imgs.length;
+      imgs[cur].classList.add("active");
+      onChange && onChange(cur);
+      clearTimeout(timer);
+      if (!paused) timer = setTimeout(() => go(cur + 1), ms);
+    };
+    go(0);
+    return {
+      go,
+      pause(p) { paused = p; clearTimeout(timer); if (!p) timer = setTimeout(() => go(cur + 1), ms); }
+    };
+  }
+  slideshow($$("#slides img"), null, 6000);
+
+  const whyImgs = $$("#whybg img"), bars = $("#whybars");
+  whyImgs.forEach((_, i) => {
     const b = document.createElement("button");
     b.setAttribute("aria-label", `Slide ${i + 1}`);
-    b.addEventListener("click", () => go(i));
-    dots.appendChild(b);
+    b.addEventListener("click", () => why.go(i));
+    bars.appendChild(b);
   });
-  function go(i) {
-    slides[cur].classList.remove("active"); dots.children[cur].classList.remove("on");
-    cur = (i + slides.length) % slides.length;
-    slides[cur].classList.add("active");
-    const d = dots.children[cur]; d.classList.remove("on"); void d.offsetWidth; d.classList.add("on");
-    clearTimeout(timer); timer = setTimeout(() => go(cur + 1), 6000);
-  }
-  go(0);
+  const why = slideshow(whyImgs, i => {
+    [...bars.children].forEach((b, j) => { b.classList.remove("on"); if (j === i) { void b.offsetWidth; b.classList.add("on"); } });
+  }, 6000);
+  let whyPaused = false;
+  $("#whypause").addEventListener("click", () => {
+    whyPaused = !whyPaused;
+    why.pause(whyPaused);
+    $("#kenapa").classList.toggle("paused", whyPaused);
+    $("#whypause").textContent = t(whyPaused ? "why.play" : "why.pause");
+  });
 
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  $$(".reveal,.item").forEach(el => io.observe(el));
+  $$(".reveal,.album").forEach(el => io.observe(el));
 
   /* ---------- glossy pointer highlight ---------- */
   document.addEventListener("pointermove", e => {
@@ -99,41 +131,42 @@
     g.style.setProperty("--my", `${e.clientY - r.top}px`);
   });
 
-  /* ---------- gallery filter ---------- */
-  const items = $$(".item"), pill = $("#pill");
+  /* ---------- package tabs ---------- */
+  const pill = $("#tabpill");
   function movePill() {
-    const a = $(".filters button.active"); if (!a) return;
+    const a = $(".tabs button.active"); if (!a) return;
     pill.style.left = a.offsetLeft + "px"; pill.style.width = a.offsetWidth + "px";
   }
-  $$(".filters button").forEach(b => b.addEventListener("click", () => {
-    $$(".filters button").forEach(x => x.classList.remove("active"));
+  $$(".tabs button").forEach(b => b.addEventListener("click", () => {
+    $$(".tabs button").forEach(x => x.classList.remove("active"));
     b.classList.add("active"); movePill();
-    const f = b.dataset.filter;
-    items.forEach(it => {
-      const show = f === "all" || it.dataset.cat === f;
-      it.classList.toggle("hide", !show);
-      if (show) { it.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => it.classList.add("in"))); }
+    $$(".pk-panel").forEach(p => {
+      const on = p.dataset.panel === b.dataset.tab;
+      p.classList.toggle("active", on);
+      if (on) p.classList.add("in");
     });
   }));
   addEventListener("resize", movePill);
   document.fonts && document.fonts.ready.then(movePill);
 
-  /* ---------- lightbox ---------- */
-  const lb = $("#lb"), lbImg = $("#lb-img"), lbCount = $("#lb-count");
-  let list = [], idx = 0;
+  /* ---------- album lightbox ---------- */
+  const lb = $("#lb"), lbImg = $("#lb-img"), lbCount = $("#lb-count"), lbTitle = $("#lb-title");
+  let list = [], idx = 0, alt = "";
   function show(i) {
     idx = (i + list.length) % list.length;
-    const it = list[idx];
+    const src = "img/full/" + list[idx];
     lbImg.style.opacity = 0;
-    const src = it.dataset.full;
     const tmp = new Image();
-    tmp.onload = () => { lbImg.src = src; lbImg.alt = it.querySelector("img").alt; lbImg.style.opacity = 1; };
+    tmp.onload = () => { lbImg.src = src; lbImg.alt = alt; lbImg.style.opacity = 1; };
     tmp.src = src;
     lbCount.textContent = `${idx + 1} / ${list.length}`;
+    new Image().src = "img/full/" + list[(idx + 1) % list.length]; // preload next
   }
-  items.forEach(it => it.addEventListener("click", () => {
-    list = items.filter(x => !x.classList.contains("hide"));
-    show(list.indexOf(it));
+  $$(".album").forEach(a => a.addEventListener("click", () => {
+    list = a.dataset.photos.split(",");
+    alt = a.querySelector("img").alt;
+    lbTitle.textContent = a.dataset.name;
+    show(0);
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   }));
@@ -142,6 +175,7 @@
   $("#lb-prev").addEventListener("click", e => { e.stopPropagation(); show(idx - 1); });
   $("#lb-next").addEventListener("click", e => { e.stopPropagation(); show(idx + 1); });
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  lbImg.addEventListener("click", () => show(idx + 1));
   addEventListener("keydown", e => {
     if (!lb.classList.contains("open")) return;
     if (e.key === "Escape") close();

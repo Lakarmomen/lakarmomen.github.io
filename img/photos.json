@@ -5,7 +5,8 @@
   "kind": "sanding",
   "w": 1381,
   "h": 2000,
-  "from": "s0#8"
+  "from": "s0#8",
+  "album": "Am & Dina"
  },
  {
   "src": "wedding-02.jpg",
@@ -13,7 +14,8 @@
   "kind": "sanding",
   "w": 2000,
   "h": 1413,
-  "from": "s0#10"
+  "from": "s0#10",
+  "album": "Am & Dina"
  },
  {
   "src": "wedding-03.jpg",
@@ -21,7 +23,8 @@
   "kind": "sanding",
   "w": 1513,
   "h": 2000,
-  "from": "s0#13"
+  "from": "s0#13",
+  "album": "Am & Dina"
  },
  {
   "src": "wedding-04.jpg",
@@ -29,7 +32,8 @@
   "kind": "sanding",
   "w": 1251,
   "h": 2000,
-  "from": "s0#16"
+  "from": "s0#16",
+  "album": "Am & Dina"
  },
  {
   "src": "wedding-05.jpg",
@@ -37,7 +41,8 @@
   "kind": "sanding",
   "w": 1333,
   "h": 2000,
-  "from": "s0#41"
+  "from": "s0#41",
+  "album": "Am & Dina"
  },
  {
   "src": "wedding-06.jpg",
@@ -45,7 +50,8 @@
   "kind": "sanding",
   "w": 1333,
   "h": 2000,
-  "from": "s0#51"
+  "from": "s0#51",
+  "album": "Am & Dina"
  },
  {
   "src": "wedding-07.jpg",
@@ -53,7 +59,8 @@
   "kind": "sanding",
   "w": 2000,
   "h": 1560,
-  "from": "s0#55"
+  "from": "s0#55",
+  "album": "Am & Dina"
  },
  {
   "src": "wedding-08.jpg",
@@ -61,7 +68,8 @@
   "kind": "outdoor",
   "w": 1333,
   "h": 2000,
-  "from": "s1#2"
+  "from": "s1#2",
+  "album": "Arsyad & Maryam"
  },
  {
   "src": "wedding-09.jpg",
@@ -69,7 +77,8 @@
   "kind": "outdoor",
   "w": 1333,
   "h": 2000,
-  "from": "s1#4"
+  "from": "s1#4",
+  "album": "Arsyad & Maryam"
  },
  {
   "src": "wedding-10.jpg",
@@ -77,7 +86,8 @@
   "kind": "outdoor",
   "w": 1333,
   "h": 2000,
-  "from": "s1#13"
+  "from": "s1#13",
+  "album": "Arsyad & Maryam"
  },
  {
   "src": "wedding-11.jpg",
@@ -85,7 +95,8 @@
   "kind": "outdoor",
   "w": 1333,
   "h": 2000,
-  "from": "s1#19"
+  "from": "s1#19",
+  "album": "Arsyad & Maryam"
  },
  {
   "src": "wedding-12.jpg",
@@ -93,7 +104,8 @@
   "kind": "outdoor",
   "w": 2000,
   "h": 1333,
-  "from": "s1#22"
+  "from": "s1#22",
+  "album": "Arsyad & Maryam"
  },
  {
   "src": "wedding-13.jpg",
@@ -101,15 +113,8 @@
   "kind": "outdoor",
   "w": 1333,
   "h": 2000,
-  "from": "s1#28"
- },
- {
-  "src": "wedding-14.jpg",
-  "cat": "wedding",
-  "kind": "outdoor",
-  "w": 2000,
-  "h": 1455,
-  "from": "s1#15"
+  "from": "s1#28",
+  "album": "Arsyad & Maryam"
  },
  {
   "src": "wedding-15.jpg",
@@ -117,7 +122,8 @@
   "kind": "sanding",
   "w": 2000,
   "h": 1333,
-  "from": "s2#9"
+  "from": "s2#9",
+  "album": "Fatin"
  },
  {
   "src": "wedding-16.jpg",
@@ -125,7 +131,8 @@
   "kind": "sanding",
   "w": 2000,
   "h": 1333,
-  "from": "s2#12"
+  "from": "s2#12",
+  "album": "Fatin"
  },
  {
   "src": "wedding-17.jpg",
@@ -133,7 +140,8 @@
   "kind": "sanding",
   "w": 1491,
   "h": 2000,
-  "from": "s2#29"
+  "from": "s2#29",
+  "album": "Fatin"
  },
  {
   "src": "wedding-18.jpg",
@@ -141,7 +149,8 @@
   "kind": "sanding",
   "w": 2000,
   "h": 1333,
-  "from": "s2#34"
+  "from": "s2#34",
+  "album": "Fatin"
  },
  {
   "src": "wedding-19.jpg",
@@ -149,7 +158,8 @@
   "kind": "sanding",
   "w": 2000,
   "h": 1262,
-  "from": "s2#35"
+  "from": "s2#35",
+  "album": "Fatin"
  },
  {
   "src": "wedding-20.jpg",
@@ -157,7 +167,8 @@
   "kind": "sanding",
   "w": 2000,
   "h": 1333,
-  "from": "s2#41"
+  "from": "s2#41",
+  "album": "Fatin"
  },
  {
   "src": "wedding-21.jpg",
@@ -165,7 +176,8 @@
   "kind": "akad",
   "w": 2000,
   "h": 1254,
-  "from": "s7#8"
+  "from": "s7#8",
+  "album": "Rabiatul & Fauzi"
  },
  {
   "src": "wedding-22.jpg",
@@ -173,7 +185,8 @@
   "kind": "akad",
   "w": 2000,
   "h": 1342,
-  "from": "s7#12"
+  "from": "s7#12",
+  "album": "Rabiatul & Fauzi"
  },
  {
   "src": "wedding-23.jpg",
@@ -181,7 +194,8 @@
   "kind": "akad",
   "w": 2000,
   "h": 1333,
-  "from": "s7#14"
+  "from": "s7#14",
+  "album": "Rabiatul & Fauzi"
  },
  {
   "src": "wedding-24.jpg",
@@ -189,7 +203,8 @@
   "kind": "akad",
   "w": 1333,
   "h": 2000,
-  "from": "s7#17"
+  "from": "s7#17",
+  "album": "Rabiatul & Fauzi"
  },
  {
   "src": "wedding-25.jpg",
@@ -197,7 +212,8 @@
   "kind": "akad",
   "w": 1429,
   "h": 2000,
-  "from": "s7#22"
+  "from": "s7#22",
+  "album": "Rabiatul & Fauzi"
  },
  {
   "src": "wedding-26.jpg",
@@ -205,7 +221,8 @@
   "kind": "akad",
   "w": 1125,
   "h": 2000,
-  "from": "s7#23"
+  "from": "s7#23",
+  "album": "Rabiatul & Fauzi"
  },
  {
   "src": "wedding-27.jpg",
@@ -213,7 +230,8 @@
   "kind": "akad",
   "w": 1404,
   "h": 2000,
-  "from": "s7#47"
+  "from": "s7#47",
+  "album": "Rabiatul & Fauzi"
  },
  {
   "src": "convo-01.jpg",
@@ -221,7 +239,8 @@
   "kind": "konvo",
   "w": 2000,
   "h": 1490,
-  "from": "s3#2"
+  "from": "s3#2",
+  "album": "Aqilah"
  },
  {
   "src": "convo-02.jpg",
@@ -229,7 +248,8 @@
   "kind": "konvo",
   "w": 2000,
   "h": 1310,
-  "from": "s3#13"
+  "from": "s3#13",
+  "album": "Aqilah"
  },
  {
   "src": "convo-03.jpg",
@@ -237,7 +257,8 @@
   "kind": "konvo",
   "w": 1308,
   "h": 2000,
-  "from": "s3#25"
+  "from": "s3#25",
+  "album": "Aqilah"
  },
  {
   "src": "convo-04.jpg",
@@ -245,7 +266,8 @@
   "kind": "konvo",
   "w": 1308,
   "h": 2000,
-  "from": "s3#29"
+  "from": "s3#29",
+  "album": "Aqilah"
  },
  {
   "src": "convo-05.jpg",
@@ -253,7 +275,8 @@
   "kind": "konvo",
   "w": 1333,
   "h": 2000,
-  "from": "s3#36"
+  "from": "s3#36",
+  "album": "Aqilah"
  },
  {
   "src": "convo-06.jpg",
@@ -261,7 +284,8 @@
   "kind": "konvo",
   "w": 1487,
   "h": 2000,
-  "from": "s3#51"
+  "from": "s3#51",
+  "album": "Aqilah"
  },
  {
   "src": "convo-07.jpg",
@@ -269,7 +293,8 @@
   "kind": "konvo",
   "w": 1474,
   "h": 2000,
-  "from": "s3#55"
+  "from": "s3#55",
+  "album": "Aqilah"
  },
  {
   "src": "convo-08.jpg",
@@ -277,7 +302,8 @@
   "kind": "konvo",
   "w": 1321,
   "h": 2000,
-  "from": "s4#1"
+  "from": "s4#1",
+  "album": "Kak Wa"
  },
  {
   "src": "convo-09.jpg",
@@ -285,7 +311,8 @@
   "kind": "konvo",
   "w": 2000,
   "h": 1464,
-  "from": "s4#15"
+  "from": "s4#15",
+  "album": "Kak Wa"
  },
  {
   "src": "convo-10.jpg",
@@ -293,7 +320,8 @@
   "kind": "konvo",
   "w": 1493,
   "h": 2000,
-  "from": "s4#33"
+  "from": "s4#33",
+  "album": "Kak Wa"
  },
  {
   "src": "convo-11.jpg",
@@ -301,7 +329,8 @@
   "kind": "konvo",
   "w": 1466,
   "h": 2000,
-  "from": "s4#37"
+  "from": "s4#37",
+  "album": "Kak Wa"
  },
  {
   "src": "convo-12.jpg",
@@ -309,7 +338,8 @@
   "kind": "konvo",
   "w": 1653,
   "h": 2000,
-  "from": "s4#40"
+  "from": "s4#40",
+  "album": "Kak Wa"
  },
  {
   "src": "convo-13.jpg",
@@ -317,7 +347,8 @@
   "kind": "konvo",
   "w": 1406,
   "h": 2000,
-  "from": "s4#46"
+  "from": "s4#46",
+  "album": "Kak Wa"
  },
  {
   "src": "convo-14.jpg",
@@ -325,7 +356,8 @@
   "kind": "konvo",
   "w": 1403,
   "h": 2000,
-  "from": "s4#51"
+  "from": "s4#51",
+  "album": "Kak Wa"
  },
  {
   "src": "convo-15.jpg",
@@ -333,7 +365,8 @@
   "kind": "konvo",
   "w": 2000,
   "h": 1449,
-  "from": "s5#7"
+  "from": "s5#7",
+  "album": "Mastura"
  },
  {
   "src": "convo-16.jpg",
@@ -341,7 +374,8 @@
   "kind": "konvo",
   "w": 1449,
   "h": 2000,
-  "from": "s5#25"
+  "from": "s5#25",
+  "album": "Mastura"
  },
  {
   "src": "convo-17.jpg",
@@ -349,7 +383,8 @@
   "kind": "konvo",
   "w": 1389,
   "h": 2000,
-  "from": "s5#33"
+  "from": "s5#33",
+  "album": "Mastura"
  },
  {
   "src": "convo-18.jpg",
@@ -357,7 +392,8 @@
   "kind": "konvo",
   "w": 2000,
   "h": 1449,
-  "from": "s5#36"
+  "from": "s5#36",
+  "album": "Mastura"
  },
  {
   "src": "convo-19.jpg",
@@ -365,7 +401,8 @@
   "kind": "konvo",
   "w": 1333,
   "h": 2000,
-  "from": "s5#39"
+  "from": "s5#39",
+  "album": "Mastura"
  },
  {
   "src": "convo-20.jpg",
@@ -373,7 +410,8 @@
   "kind": "konvo",
   "w": 1255,
   "h": 2000,
-  "from": "s5#49"
+  "from": "s5#49",
+  "album": "Mastura"
  },
  {
   "src": "convo-21.jpg",
@@ -381,7 +419,8 @@
   "kind": "konvo",
   "w": 2000,
   "h": 1288,
-  "from": "s5#55"
+  "from": "s5#55",
+  "album": "Mastura"
  },
  {
   "src": "convo-22.jpg",
@@ -389,7 +428,8 @@
   "kind": "konvo",
   "w": 1333,
   "h": 2000,
-  "from": "s6#7"
+  "from": "s6#7",
+  "album": "Rabiatul"
  },
  {
   "src": "convo-23.jpg",
@@ -397,7 +437,8 @@
   "kind": "konvo",
   "w": 1333,
   "h": 2000,
-  "from": "s6#18"
+  "from": "s6#18",
+  "album": "Rabiatul"
  },
  {
   "src": "convo-24.jpg",
@@ -405,7 +446,8 @@
   "kind": "konvo",
   "w": 1333,
   "h": 2000,
-  "from": "s6#27"
+  "from": "s6#27",
+  "album": "Rabiatul"
  },
  {
   "src": "convo-25.jpg",
@@ -413,7 +455,8 @@
   "kind": "konvo",
   "w": 1333,
   "h": 2000,
-  "from": "s6#31"
+  "from": "s6#31",
+  "album": "Rabiatul"
  },
  {
   "src": "convo-26.jpg",
@@ -421,7 +464,8 @@
   "kind": "konvo",
   "w": 1333,
   "h": 2000,
-  "from": "s6#34"
+  "from": "s6#34",
+  "album": "Rabiatul"
  },
  {
   "src": "convo-27.jpg",
@@ -429,7 +473,8 @@
   "kind": "konvo",
   "w": 1333,
   "h": 2000,
-  "from": "s6#37"
+  "from": "s6#37",
+  "album": "Rabiatul"
  },
  {
   "src": "convo-28.jpg",
@@ -437,6 +482,7 @@
   "kind": "konvo",
   "w": 1330,
   "h": 2000,
-  "from": "s6#50"
+  "from": "s6#50",
+  "album": "Rabiatul"
  }
 ]
