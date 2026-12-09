@@ -150,45 +150,41 @@
   document.fonts && document.fonts.ready.then(movePill);
 
 
-  /* ---------- album music (YouTube embed) ---------- */
-  const SONGS = {
-    wedding: { id: "fSQx-SoZMg4", title: "Satu Shaf Dibelakangku · Arvian Dwi" },
-    convo: { id: "1Smuzff_TBg", title: "Selawat Burdah · Zakariya Ridzwan" }
-  };
-  const music = $("#music"), players = {};
-  let ytReady = false, current = null;
-  window.onYouTubeIframeAPIReady = () => {
-    ytReady = true;
-    Object.entries(SONGS).forEach(([cat, s]) => {
-      players[cat] = new YT.Player("yt-" + cat, {
-        host: "https://www.youtube-nocookie.com",
-        videoId: s.id,
-        playerVars: { loop: 1, playlist: s.id, playsinline: 1, rel: 0, modestbranding: 1 },
-        events: {
-          onReady: () => { players[cat].ready = true; if (current === cat && lb.classList.contains("open")) players[cat].playVideo(); },
-          onStateChange: e => { if (cat === current) music.classList.toggle("playing", e.data === 1); },
-          onError: () => { players[cat].broken = true; if (cat === current) music.hidden = true; }
-        }
-      });
-    });
-  };
-  const tag = document.createElement("script");
-  tag.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(tag);
-
+  /* ---------- album music (self-hosted, no card) ---------- */
+  const SONGS = { wedding: "music/wedding.mp3", convo: "music/konvokesyen.mp3" };
+  const audio = {};
+  Object.entries(SONGS).forEach(([cat, src]) => {
+    const a = new Audio(); a.src = src; a.loop = true; a.preload = "none"; a.volume = 0;
+    audio[cat] = a;
+  });
+  let current = null, muted = localStorage.getItem("lm-muted") === "1", fadeT;
+  const soundBtn = $("#lb-sound");
+  function fadeTo(a, vol, ms, done) {
+    clearInterval(a._f);
+    const start = a.volume, t0 = performance.now();
+    a._f = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / ms);
+      a.volume = start + (vol - start) * k;
+      if (k === 1) { clearInterval(a._f); done && done(); }
+    }, 30);
+  }
+  function syncBtn() { soundBtn.classList.toggle("muted", muted); soundBtn.setAttribute("aria-pressed", String(!muted)); }
   function playFor(cat) {
-    if (!ytReady || !players[cat] || players[cat].broken) { music.hidden = true; return; }
-    if (current && current !== cat && players[current].ready) players[current].pauseVideo();
+    Object.entries(audio).forEach(([c, a]) => { if (c !== cat && !a.paused) fadeTo(a, 0, 500, () => a.pause()); });
     current = cat;
-    music.hidden = false;
-    $("#music-title").textContent = SONGS[cat].title;
-    Object.keys(SONGS).forEach(c => players[c].getIframe && players[c].getIframe().classList.toggle("off", c !== cat));
-    if (players[cat].ready) players[cat].playVideo();
+    if (muted) return;
+    const a = audio[cat];
+    a.play().then(() => fadeTo(a, 0.7, 1200)).catch(() => { muted = true; syncBtn(); });
   }
   function stopMusic() {
-    if (current && players[current] && players[current].ready) players[current].pauseVideo();
-    music.classList.remove("playing");
+    if (current && !audio[current].paused) { const a = audio[current]; fadeTo(a, 0, 600, () => a.pause()); }
   }
+  soundBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    muted = !muted; localStorage.setItem("lm-muted", muted ? "1" : "0"); syncBtn();
+    if (muted) stopMusic(); else if (current) playFor(current);
+  });
+  syncBtn();
 
   /* ---------- album lightbox ---------- */
   const lb = $("#lb"), lbImg = $("#lb-img"), lbCount = $("#lb-count"), lbTitle = $("#lb-title");
@@ -217,7 +213,6 @@
   $("#lb-prev").addEventListener("click", e => { e.stopPropagation(); show(idx - 1); });
   $("#lb-next").addEventListener("click", e => { e.stopPropagation(); show(idx + 1); });
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
-  music.addEventListener("click", e => e.stopPropagation());
   lbImg.addEventListener("click", () => show(idx + 1));
   addEventListener("keydown", e => {
     if (!lb.classList.contains("open")) return;
