@@ -150,42 +150,6 @@
   document.fonts && document.fonts.ready.then(movePill);
 
 
-  /* ---------- album music (self-hosted, no card) ---------- */
-  const SONGS = { wedding: "music/wedding.mp3", convo: "music/konvokesyen.mp3" };
-  const audio = {};
-  Object.entries(SONGS).forEach(([cat, src]) => {
-    const a = new Audio(); a.src = src; a.loop = true; a.preload = "none"; a.volume = 0;
-    audio[cat] = a;
-  });
-  let current = null, muted = localStorage.getItem("lm-muted") === "1", fadeT;
-  const soundBtn = $("#lb-sound");
-  function fadeTo(a, vol, ms, done) {
-    clearInterval(a._f);
-    const start = a.volume, t0 = performance.now();
-    a._f = setInterval(() => {
-      const k = Math.min(1, (performance.now() - t0) / ms);
-      a.volume = start + (vol - start) * k;
-      if (k === 1) { clearInterval(a._f); done && done(); }
-    }, 30);
-  }
-  function syncBtn() { soundBtn.classList.toggle("muted", muted); soundBtn.setAttribute("aria-pressed", String(!muted)); }
-  function playFor(cat) {
-    Object.entries(audio).forEach(([c, a]) => { if (c !== cat && !a.paused) fadeTo(a, 0, 500, () => a.pause()); });
-    current = cat;
-    if (muted) return;
-    const a = audio[cat];
-    a.play().then(() => fadeTo(a, 0.7, 1200)).catch(() => { muted = true; syncBtn(); });
-  }
-  function stopMusic() {
-    if (current && !audio[current].paused) { const a = audio[current]; fadeTo(a, 0, 600, () => a.pause()); }
-  }
-  soundBtn.addEventListener("click", e => {
-    e.stopPropagation();
-    muted = !muted; localStorage.setItem("lm-muted", muted ? "1" : "0"); syncBtn();
-    if (muted) stopMusic(); else if (current) playFor(current);
-  });
-  syncBtn();
-
   /* ---------- album lightbox ---------- */
   const lb = $("#lb"), lbImg = $("#lb-img"), lbCount = $("#lb-count"), lbTitle = $("#lb-title");
   let list = [], idx = 0, alt = "";
@@ -206,9 +170,8 @@
     show(0);
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    playFor(a.dataset.cat);
   }));
-  function close() { stopMusic(); lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+  function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
   $("#lb-close").addEventListener("click", close);
   $("#lb-prev").addEventListener("click", e => { e.stopPropagation(); show(idx - 1); });
   $("#lb-next").addEventListener("click", e => { e.stopPropagation(); show(idx + 1); });
