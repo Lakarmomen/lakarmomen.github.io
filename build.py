@@ -36,7 +36,7 @@ for name, a in order:
     pics = [cover] + [x for x in a["photos"] if x != cover]
     n = html.escape(name)
     tiles.append(
-        f'    <figure class="album" data-name="{n}" data-photos="{",".join(pics)}">'
+        f'    <figure class="album" data-cat="{a["cat"]}" data-name="{n}" data-photos="{",".join(pics)}">'
         f'<img src="img/thumb/{cover}" alt="{ALT[a["cat"]].format(n=n)}" loading="lazy" decoding="async">'
         f'<span class="gloss"></span>'
         f'<figcaption class="cap glass"><span><small data-cat-label="{a["cat"]}"></small><b>{n}</b></span>'

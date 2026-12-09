@@ -149,6 +149,47 @@
   addEventListener("resize", movePill);
   document.fonts && document.fonts.ready.then(movePill);
 
+
+  /* ---------- album music (YouTube embed) ---------- */
+  const SONGS = {
+    wedding: { id: "fSQx-SoZMg4", title: "Satu Shaf Dibelakangku · Arvian Dwi" },
+    convo: { id: "1Smuzff_TBg", title: "Selawat Burdah · Zakariya Ridzwan" }
+  };
+  const music = $("#music"), players = {};
+  let ytReady = false, current = null;
+  window.onYouTubeIframeAPIReady = () => {
+    ytReady = true;
+    Object.entries(SONGS).forEach(([cat, s]) => {
+      players[cat] = new YT.Player("yt-" + cat, {
+        host: "https://www.youtube-nocookie.com",
+        videoId: s.id,
+        playerVars: { loop: 1, playlist: s.id, playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady: () => { players[cat].ready = true; if (current === cat && lb.classList.contains("open")) players[cat].playVideo(); },
+          onStateChange: e => { if (cat === current) music.classList.toggle("playing", e.data === 1); },
+          onError: () => { players[cat].broken = true; if (cat === current) music.hidden = true; }
+        }
+      });
+    });
+  };
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  function playFor(cat) {
+    if (!ytReady || !players[cat] || players[cat].broken) { music.hidden = true; return; }
+    if (current && current !== cat && players[current].ready) players[current].pauseVideo();
+    current = cat;
+    music.hidden = false;
+    $("#music-title").textContent = SONGS[cat].title;
+    Object.keys(SONGS).forEach(c => players[c].getIframe && players[c].getIframe().classList.toggle("off", c !== cat));
+    if (players[cat].ready) players[cat].playVideo();
+  }
+  function stopMusic() {
+    if (current && players[current] && players[current].ready) players[current].pauseVideo();
+    music.classList.remove("playing");
+  }
+
   /* ---------- album lightbox ---------- */
   const lb = $("#lb"), lbImg = $("#lb-img"), lbCount = $("#lb-count"), lbTitle = $("#lb-title");
   let list = [], idx = 0, alt = "";
@@ -169,12 +210,14 @@
     show(0);
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    playFor(a.dataset.cat);
   }));
-  function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+  function close() { stopMusic(); lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
   $("#lb-close").addEventListener("click", close);
   $("#lb-prev").addEventListener("click", e => { e.stopPropagation(); show(idx - 1); });
   $("#lb-next").addEventListener("click", e => { e.stopPropagation(); show(idx + 1); });
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  music.addEventListener("click", e => e.stopPropagation());
   lbImg.addEventListener("click", () => show(idx + 1));
   addEventListener("keydown", e => {
     if (!lb.classList.contains("open")) return;
