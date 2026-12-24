@@ -2,6 +2,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const WA = "60175436873";
+  const lb = $("#lb");
 
   /* ---------- i18n ---------- */
   const EN = {
@@ -123,6 +124,39 @@
   }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   $$(".reveal,.album").forEach(el => io.observe(el));
 
+  /* ---------- album tiles: every photo takes a turn, with a slow camera move ---------- */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HOLD = 4500;
+  $$(".album").forEach((a, n) => {
+    const pics = a.dataset.photos.split(",");
+    let cur = 0, turn = 0, timer, visible = false;
+    a.dataset.cur = 0;
+    if (calm) return;
+    const queue = ms => { clearTimeout(timer); timer = setTimeout(next, ms); };
+    async function next() {
+      if (!visible || document.hidden || lb.classList.contains("open")) return queue(1500);
+      const i = (cur + 1) % pics.length, old = a.querySelector("img");
+      const im = new Image();
+      im.alt = old.alt;
+      im.className = "pre kb" + (++turn % 4);
+      im.src = "img/thumb/" + pics[i];
+      cur = i;
+      try { await im.decode(); } catch { return queue(HOLD); }
+      old.after(im);
+      void im.offsetWidth;
+      im.classList.remove("pre");
+      a.dataset.cur = i;
+      setTimeout(() => old.remove(), 1500);
+      queue(HOLD);
+    }
+    new IntersectionObserver(es => {
+      visible = es[es.length - 1].isIntersecting;
+      a.classList.toggle("play", visible);
+      // stagger neighbours so the tiles never all change together
+      if (visible) queue(2200 + (n % 3) * 1300 + (n % 2) * 500); else clearTimeout(timer);
+    }, { threshold: 0.15 }).observe(a);
+  });
+
   /* ---------- glossy pointer highlight ---------- */
   document.addEventListener("pointermove", e => {
     const g = e.target.closest(".glass"); if (!g) return;
@@ -151,15 +185,27 @@
 
 
   /* ---------- album lightbox ---------- */
-  const lb = $("#lb"), lbImg = $("#lb-img"), lbCount = $("#lb-count"), lbTitle = $("#lb-title");
+  const lbImg = $("#lb-img"), lbCount = $("#lb-count"), lbTitle = $("#lb-title");
   let list = [], idx = 0, alt = "";
-  function show(i) {
+  let shown = 0;
+  function show(i, dir = 0) {
     idx = (i + list.length) % list.length;
-    const src = "img/full/" + list[idx];
-    lbImg.style.opacity = 0;
+    const src = "img/full/" + list[idx], me = ++shown;
+    const side = d => "translateX(" + d * 70 + "px) scale(.97)";
+    const out = dir && !calm
+      ? lbImg.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: side(-dir) }], { duration: 220, easing: "ease-in", fill: "forwards" })
+      : null;
+    if (!dir) lbImg.style.opacity = 0;
     const tmp = new Image();
-    tmp.onload = () => { lbImg.src = src; lbImg.alt = alt; lbImg.style.opacity = 1; };
     tmp.src = src;
+    Promise.all([tmp.decode().catch(() => {}), out && out.finished.catch(() => {})]).then(() => {
+      if (me !== shown) return; // a newer photo was asked for meanwhile
+      lbImg.src = src; lbImg.alt = alt; lbImg.style.opacity = 1;
+      lbImg.getAnimations().forEach(x => x.cancel());
+      if (!calm) lbImg.animate(
+        [{ opacity: 0, transform: dir ? side(dir) : "scale(.86)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }],
+        { duration: 650, easing: "cubic-bezier(.22,1,.36,1)" });
+    });
     lbCount.textContent = `${idx + 1} / ${list.length}`;
     new Image().src = "img/full/" + list[(idx + 1) % list.length]; // preload next
   }
@@ -167,28 +213,28 @@
     list = a.dataset.photos.split(",");
     alt = a.querySelector("img").alt;
     lbTitle.textContent = a.dataset.name;
-    show(0);
+    show(+a.dataset.cur || 0); // open on the photo the tile is showing
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   }));
   function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
   $("#lb-close").addEventListener("click", close);
-  $("#lb-prev").addEventListener("click", e => { e.stopPropagation(); show(idx - 1); });
-  $("#lb-next").addEventListener("click", e => { e.stopPropagation(); show(idx + 1); });
+  $("#lb-prev").addEventListener("click", e => { e.stopPropagation(); show(idx - 1, -1); });
+  $("#lb-next").addEventListener("click", e => { e.stopPropagation(); show(idx + 1, 1); });
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
-  lbImg.addEventListener("click", () => show(idx + 1));
+  lbImg.addEventListener("click", () => show(idx + 1, 1));
   addEventListener("keydown", e => {
     if (!lb.classList.contains("open")) return;
     if (e.key === "Escape") close();
-    if (e.key === "ArrowLeft") show(idx - 1);
-    if (e.key === "ArrowRight") show(idx + 1);
+    if (e.key === "ArrowLeft") show(idx - 1, -1);
+    if (e.key === "ArrowRight") show(idx + 1, 1);
   });
   let sx = null;
   lb.addEventListener("touchstart", e => (sx = e.touches[0].clientX), { passive: true });
   lb.addEventListener("touchend", e => {
     if (sx === null) return;
     const dx = e.changedTouches[0].clientX - sx;
-    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     sx = null;
   });
 
