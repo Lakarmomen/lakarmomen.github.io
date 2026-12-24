@@ -128,7 +128,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);l
 
 /* ---------- portfolio albums: edge-to-edge grid ---------- */
 #portfolio .head-left{margin-bottom:56px}
-.albums{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 4px}
+.albums{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 4px}
 .album{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:zoom-in;background:#111;border-radius:6px;
   opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .album.in{opacity:1;transform:none}
@@ -227,6 +227,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);l
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .albums{grid-template-columns:repeat(2,1fr)}
+  .album:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:4/3}
   .why-cards{grid-template-columns:repeat(2,1fr)}
   .pk-panel.active{grid-template-columns:1fr}
   .pk+.pk{border-left:0;border-top:1px solid var(--line)}

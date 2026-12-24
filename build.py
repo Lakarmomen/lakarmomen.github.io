@@ -18,6 +18,7 @@ COVERS = {
     "Kak Wa": "convo-11.jpg",
     "Mastura": "convo-20.jpg",
     "Rabiatul": "convo-23.jpg",
+    "Alif & Najwa": "convo-29.jpg",
 }
 ALT = {
     "wedding": "Gambar perkahwinan {n} oleh Lakarmomen, jurugambar perkahwinan Kedah",
